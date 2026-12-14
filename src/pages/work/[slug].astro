@@ -1,0 +1,36 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+export async function getStaticPaths() {
+  const work = await getCollection("work");
+  return work.map((entry) => ({ params: { slug: entry.data.slug }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+---
+<Base title={`${d.title} · Garv Jhajharia`} description={d.headline}>
+  <article class="wrap case">
+    <p class="kick"><span class="mono repo">{d.repo}</span> · {d.kicker}</p>
+    <h1>{d.headline}</h1>
+    <div class="metrics">
+      {d.metrics.map((m) => <div><div class="num">{m.value}</div><div class="lab">{m.label}</div></div>)}
+    </div>
+    {d.caveat && <p class="cav">{d.caveat}</p>}
+    <div class="body"><Content /></div>
+    <p class="links"><a href={d.repoUrl}>View the code</a> · <a href="/#work">All work</a></p>
+  </article>
+</Base>
+<style>
+  .case { padding-block: 56px 72px; max-width: 860px; }
+  .kick { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+  .repo { color: var(--accent); }
+  h1 { font-size: clamp(38px, 6vw, 64px); }
+  .metrics { display: flex; flex-wrap: wrap; gap: 20px 36px; margin: 32px 0 8px; padding-block: 20px; border-block: 1px solid var(--rule); }
+  .num { font-family: var(--serif); font-size: 44px; line-height: 1; color: var(--accent); }
+  .lab { font-size: 14px; color: var(--muted); max-width: 18ch; }
+  .cav { margin: 0; font-size: 13px; color: #666; }
+  .body { font-size: 17px; max-width: 68ch; }
+  .body :global(h2) { font-size: 32px; margin: 40px 0 12px; }
+  .links { margin-top: 40px; font-size: 15px; }
+</style>

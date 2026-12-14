@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from "astro:content";
+interface Props { entry: CollectionEntry<"work"> }
+const { entry } = Astro.props;
+const d = entry.data;
+const shown = d.metrics.slice(0, 3);
+---
+<a class="card" href={`/work/${d.slug}`}>
+  <span class="repo mono">{d.repo}</span>
+  <h3>{d.headline}</h3>
+  <div class="metrics">
+    {shown.map((m, i) => (
+      <div><div class:list={["num", { first: i === 0 }]}>{m.value}</div><div class="lab">{m.label}</div></div>
+    ))}
+  </div>
+  {d.caveat && <p class="cav">{d.caveat}</p>}
+  <span class="more">Read the story →</span>
+</a>
+<style>
+  .card { display: flex; flex-direction: column; gap: 10px; padding: 26px; border: 1px solid var(--rule); border-radius: 14px; background: var(--bg); color: var(--ink); text-decoration: none; transition: transform .35s, border-color .2s; }
+  .card:hover { transform: perspective(900px) rotateX(6deg) rotateY(-6deg) translateY(-4px); border-color: var(--accent); color: var(--ink); }
+  .repo { font-size: 14px; color: var(--accent); }
+  h3 { font-size: clamp(26px, 3vw, 32px); line-height: 1.1; }
+  .metrics { display: flex; flex-wrap: wrap; gap: 14px 28px; margin-top: 4px; }
+  .num { font-family: var(--serif); font-size: 40px; line-height: 1; }
+  .num.first { color: var(--accent); }
+  .lab { font-size: 14px; color: var(--muted); }
+  .cav { margin: 0; font-size: 13px; color: #666; }
+  .more { font-size: 14px; color: var(--accent); margin-top: auto; }
+  @media (prefers-reduced-motion: reduce) { .card:hover { transform: none; } }
+</style>

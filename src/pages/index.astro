@@ -1,6 +1,33 @@
 ---
+import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import WorkCard from "../components/WorkCard.astro";
+import ProjectStack from "../components/ProjectStack.astro";
+import AlsoBuilt from "../components/AlsoBuilt.astro";
+import BusinessBand from "../components/BusinessBand.astro";
+const work = (await getCollection("work")).sort((a, b) => a.data.order - b.data.order);
 ---
-<Base title="Garv Jhajharia" description="Applied AI engineer in Bengaluru.">
-  <section class="wrap"><h1>Garv Jhajharia</h1></section>
+<Base title="Garv Jhajharia · Applied AI engineer" description="I build AI systems, and I've sat on the side that sells them. Case studies on retrieval, tracing, real-time systems and quant research.">
+  <Hero />
+  <section id="work" class="wrap work">
+    <div class="head">
+      <div>
+        <h2>Selected work</h2>
+        <p class="muted">Four stories, numbers straight from each repo</p>
+      </div>
+      <ProjectStack />
+    </div>
+    <div class="grid">{work.map((e) => <WorkCard entry={e} />)}</div>
+    <AlsoBuilt />
+  </section>
+  <BusinessBand />
 </Base>
+<style>
+  .work { padding-bottom: 64px; }
+  .head { display: flex; justify-content: space-between; align-items: center; gap: 24px; border-top: 3px solid var(--ink); padding-top: 18px; }
+  h2 { font-size: clamp(34px, 4vw, 44px); }
+  .head p { margin: 4px 0 0; font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 20px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+</style>

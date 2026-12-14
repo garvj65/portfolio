@@ -1,0 +1,21 @@
+---
+import AgentConsole from "./AgentConsole.astro";
+---
+<section class="hero wrap">
+  <div class="copy">
+    <h1>A billion dreams, and a million ways to reach each one.</h1>
+    <p class="pos">I build AI systems, and I've sat on the side that sells them.</p>
+    <p class="intro">Applied AI engineer in Bengaluru. Retrieval that refuses to guess, voice pipelines, agents small businesses pay for, and a phone that turns into a game controller.</p>
+    <p class="status">Open to AI Engineer and FDE roles. Available now.</p>
+  </div>
+  <div class="side"><AgentConsole /></div>
+</section>
+<style>
+  .hero { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-block: clamp(40px, 7vw, 72px) 56px; }
+  .copy { flex: 999 1 520px; display: flex; flex-direction: column; gap: 18px; }
+  h1 { font-size: clamp(44px, 7vw, 80px); line-height: 1; letter-spacing: -0.01em; }
+  .pos { margin: 0; font-family: var(--serif); font-size: clamp(22px, 2.6vw, 30px); line-height: 1.2; color: var(--accent); }
+  .intro { margin: 0; font-size: 17px; color: #333; max-width: 56ch; }
+  .status { margin: 0; font-size: 14px; color: var(--muted); }
+  .side { flex: 1 1 360px; }
+</style>

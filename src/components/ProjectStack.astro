@@ -1,0 +1,16 @@
+<div class="stage" role="img" aria-label="The four projects as layers, slowly turning">
+  <div class="stack">
+    <div class="pl" style="--z:0px;--a:.06"></div>
+    <div class="pl" style="--z:22px;--a:.10"></div>
+    <div class="pl" style="--z:44px;--a:.14"></div>
+    <div class="pl" style="--z:66px;--a:.22"></div>
+  </div>
+</div>
+<style>
+  .stage { perspective: 900px; width: 160px; height: 120px; display: flex; align-items: center; justify-content: center; flex: none; }
+  .stack { position: relative; width: 110px; height: 110px; transform-style: preserve-3d; animation: spin 30s linear infinite; }
+  .pl { position: absolute; inset: 0; border-radius: 10px; border: 1.5px solid var(--accent); background: rgb(27 44 193 / var(--a)); transform: translateZ(var(--z)); }
+  @keyframes spin { from { transform: rotateX(58deg) rotateZ(-30deg); } to { transform: rotateX(58deg) rotateZ(330deg); } }
+  @media (prefers-reduced-motion: reduce) { .stack { animation: none; transform: rotateX(58deg) rotateZ(-30deg); } }
+  @media (max-width: 520px) { .stage { display: none; } }
+</style>
