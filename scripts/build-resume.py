@@ -19,7 +19,7 @@ def L(h):  # link
     return f'<link href="https://{h}" color="#1b2cc1">{h}</link>'
 
 HEAD = ["Applied AI Engineer | LLM Agents &amp; AI Infrastructure",
-        f'Bengaluru, India | <link href="mailto:garvjhajharia@gmail.com" color="#1b2cc1">garvjhajharia@gmail.com</link> | {L("linkedin.com/in/garvjhajharia")} | {L("github.com/garvj65")}']
+        f'Bengaluru, India | +91 9743011840 | <link href="mailto:garvjhajharia@gmail.com" color="#1b2cc1">garvjhajharia@gmail.com</link> | {L("linkedin.com/in/garvjhajharia")} | {L("github.com/garvj65")}']
 SUMMARY = "Computer Science graduate (CGPA 9.06/10, Distinction) with hands-on software engineering experience shipping production Python services, LLM pipelines, and agentic workflows end-to-end. Sole backend owner of a live multi-stage LLM pipeline across 10,000+ recordings (2.4x reliability lift, 2x faster latency); built a multi-tenant real-time voice agent runtime, a cited RAG service (389 tests, 99.8% coverage), and a zero-dependency telemetry SDK on npm. Uses AI coding agents (OpenAI Codex) daily across design, implementation, testing, and documentation."
 SKILLS = [
  ("Languages", "Python, TypeScript, JavaScript, SQL, C/C++, Java"),
@@ -37,7 +37,7 @@ EXP = [
  ("AI Research Intern", "Truffl – Bengaluru, India", "Jun 2026 – Aug 2026", [
   "Authored a build-ready voice-AI integration spec (SIP/PSTN, RTP/RTCP, STT/TTS handoff, real-time call-state flows) adopted for implementation planning and presented to the Founder/CTO; evaluated 14 Voice AI and CPaaS providers on latency and reliability.",
   "Built a Python/TypeScript evaluation harness (FFmpeg, Silero VAD, Faster-Whisper) and conversational turn-taking module (VAD + streaming ASR) measuring WER, endpointing delay, and CPU vs. GPU latency across 4 Whisper variants; led technical demos and workshops."]),
- ("Proposal Analyst Intern", "ZionCloud Solutions – Hyderabad, India", "Aug 2026 – Oct 2026", [
+ ("Jr. Proposal Writer", "ZionCloud Solutions – Hyderabad, India", "Aug 2026 – Oct 2026", [
   "Identified repetitive manual bid-sourcing friction and built a production <b>n8n AI automation workflow</b> for opportunity discovery and qualification (still in active team use post-exit); qualified 40+ U.S. Federal/SLED opportunities and contributed technical narratives to 5 submitted proposals."]),
 ]
 PROJ = [

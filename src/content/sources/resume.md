@@ -29,7 +29,7 @@ Authored a build-ready voice-AI integration spec (SIP/PSTN, RTP/RTCP, STT/TTS ha
 
 Built a Python/TypeScript evaluation harness (FFmpeg, Silero VAD, Faster-Whisper) and a conversational turn-taking module measuring WER, endpointing delay, and CPU vs. GPU latency across 4 Whisper variants.
 
-## Proposal Analyst Intern, ZionCloud Solutions, Hyderabad, Aug 2026 to Oct 2026
+## Jr. Proposal Writer, ZionCloud Solutions, Hyderabad, Aug 2026 to Oct 2026
 
 Built a production n8n AI automation workflow for opportunity discovery and qualification, still in active team use after he left; qualified 40+ U.S. Federal/SLED opportunities and contributed technical narratives to 5 submitted proposals.
 
