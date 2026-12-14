@@ -56,7 +56,8 @@ describe("notes, now, 404, résumé", () => {
   });
 
   it("now, 404 and résumé exist", () => {
-    expect(built("now/index.html")).toContain("Now");
+    // /now renders on request (cached at the edge), so it is not prerendered
+    expect(builtPath("now/index.html")).toBeNull();
     expect(builtPath("404.html")).not.toBeNull();
     const pdf = builtPath("resume.pdf");
     expect(pdf).not.toBeNull();
