@@ -11,6 +11,7 @@ describe("buildIndex", () => {
     for (const c of idx.chunks) {
       expect(c.url, c.id).toMatch(/^(\/|https:\/\/github\.com\/garvj65\/)/);
       expect(forbiddenHits(c.text), c.id).toEqual([]);
+      expect(c.text, c.id).not.toMatch(/\[\]\(|!\[|<\/?[a-z]+[ >]/);
     }
   });
 

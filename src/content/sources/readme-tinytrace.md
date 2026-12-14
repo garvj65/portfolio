@@ -9,11 +9,6 @@ url: https://github.com/garvj65/tinytrace
 
 Capture exceptions, trace real-time agentic/voice turns, redact PII at the edge and collector, and guarantee resilient delivery — with **0 runtime dependencies** and a **~14.6 KiB gzipped** browser footprint.
 
-[](https://www.npmjs.com/package/@garvj65/tinytrace)
-[](https://github.com/garvj65/tinytrace/actions/workflows/ci.yml)
-
-[](LICENSE)
-
 60-Second Quickstart · Architecture · Collector API · AI & Voice Tracing · Privacy & PII · SDK Reference
 
 ---

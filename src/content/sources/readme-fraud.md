@@ -7,8 +7,6 @@ url: https://github.com/garvj65/graph-based-fraud-detection
 
 **Do graph features and GNNs beat a strong tabular model—and does it stay reliable over time?**
 
-[](https://github.com/garvj65/graph-based-fraud-detection/actions/workflows/tests.yml)
-
 Results · Reliability · Analyst workload · Method · Reproduce · Limitations
 
 An offline fraud/AML benchmark on the Elliptic Bitcoin transaction graph. It compares weighted tabular models, additional NetworkX features, and small PyTorch Geometric GNNs under one chronological evaluation protocol.

@@ -9,11 +9,6 @@ url: https://github.com/garvj65/nona
 
 NONA turns an Android phone into a low-latency game controller for Windows—supporting touch/tilt racing, dual-stick gamepad, and move-and-look layouts—over either a QR-paired local WebSocket companion or direct Bluetooth HID with no PC install. Every control path is designed around stateless 50 Hz state snapshots and deterministic fail-safe neutralization so dropped packets or silent wireless disconnects never leave stuck inputs.
 
-[](https://github.com/garvj65/nona/actions/workflows/ci.yml)
-[](https://github.com/garvj65/nona/actions/workflows/android.yml)
-
-[](LICENSE)
-
 ## Systems & real-time performance
 
 | Metric / property | Verified specification | Evidence / notes |
