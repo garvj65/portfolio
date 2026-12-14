@@ -1,0 +1,23 @@
+---
+const links = [
+  { href: "/#work", label: "Work" },
+  { href: "/notes", label: "Notes" },
+  { href: "/now", label: "Now" },
+  { href: "/resume.pdf", label: "Résumé" },
+];
+---
+<header class="nav wrap">
+  <a class="name" href="/">Garv Jhajharia</a>
+  <nav aria-label="Main">
+    {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    <a class="cta" href="mailto:garvjhajharia@gmail.com">Get in touch</a>
+  </nav>
+</header>
+<style>
+  .nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 24px; padding-block: 24px; border-bottom: 1px solid var(--ink); }
+  .name { font-family: var(--serif); font-size: 26px; color: var(--ink); text-decoration: none; }
+  nav { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; }
+  nav a { color: var(--ink); text-decoration: none; padding-block: 10px; }
+  nav a:hover { color: var(--accent); }
+  nav .cta { color: var(--accent); font-weight: 600; }
+</style>
