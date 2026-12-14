@@ -5,7 +5,13 @@ import matter from "gray-matter";
 import { chunkDoc } from "../src/lib/agent/chunk";
 import type { AgentIndex, Chunk } from "../src/lib/agent/types";
 
-type Opts = { embed?: (texts: string[]) => Promise<number[][]>; embedModel?: string };
+type Opts = { embed?: (texts: string[]) => Promise<number[][]>; embedModel?: string; sleep?: (ms: number) => Promise<void> };
+
+// Free tier counts each text as one request (100/min), so batches are paced and a 429 waits out the minute.
+const BATCH = 40;
+const RATE_WAIT_MS = 45_000;
+const MAX_RETRIES = 3;
+const isRateLimit = (e: unknown) => /429|quota|RESOURCE_EXHAUSTED/i.test(`${(e as { status?: number }).status ?? ""} ${(e as Error).message ?? ""}`);
 
 const DIRS: { dir: string; prefix: string; url: (slug: string, fm: Record<string, unknown>) => string }[] = [
   { dir: "src/content/work", prefix: "work", url: (s) => `/work/${s}` },
@@ -29,8 +35,19 @@ export async function buildIndex(opts: Opts): Promise<AgentIndex> {
   let embedModel: string | null = null;
   if (opts.embed) {
     try {
+      const sleep = opts.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
       const vectors: number[][] = [];
-      for (let i = 0; i < chunks.length; i += 50) vectors.push(...(await opts.embed(chunks.slice(i, i + 50).map((c) => c.text))));
+      for (let i = 0; i < chunks.length; i += BATCH) {
+        const texts = chunks.slice(i, i + BATCH).map((c) => c.text);
+        for (let attempt = 0; ; attempt++) {
+          try { vectors.push(...(await opts.embed(texts))); break; }
+          catch (e) {
+            if (!isRateLimit(e) || attempt >= MAX_RETRIES) throw e;
+            console.warn(`[agent-index] rate-limited, waiting ${RATE_WAIT_MS / 1000}s (batch ${i / BATCH + 1})`);
+            await sleep(RATE_WAIT_MS);
+          }
+        }
+      }
       chunks.forEach((c, i) => (c.embedding = vectors[i]));
       embedModel = opts.embedModel ?? "unknown";
     } catch (e) {
