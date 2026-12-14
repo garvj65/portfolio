@@ -3,7 +3,7 @@ title: About Garv
 url: /
 ---
 
-Garv Jhajharia is an applied AI engineer based in Bengaluru, India. He graduated in 2026 with a B.E. in Computer Science and Engineering from BMS Institute of Technology and Management, with a CGPA of 9.06/10 (Distinction).
+Garv Jhajharia is an applied AI engineer based in Bengaluru, India. He studied at BMS Institute of Technology and Management (BMSIT) in Bengaluru and graduated in 2026 with a B.E. in Computer Science and Engineering, with a CGPA of 9.06/10 (Distinction).
 
 He is open to AI Engineer and FDE (forward deployed engineer) roles and can start now. The best way to reach him is email: garvjhajharia@gmail.com.
 

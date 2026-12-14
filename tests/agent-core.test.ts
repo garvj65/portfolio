@@ -9,7 +9,7 @@ const doc = {
   id: "notes/noise",
   title: "Noise",
   url: "/notes/noise",
-  markdown: "# Intro\n\nI test backtests on random data.\n\n## Candles\n\nA candle only gives you 4 prices, so stops that bounce inside a candle never trigger.\n\n## Ticks\n\nSame 900 random trades, re-run tick by tick: +$423 became +$3.",
+  markdown: "# Intro\n\nBefore trusting any strategy, I run its backtests on random data where no edge can exist.\n\n## Candles\n\nA candle only gives you 4 prices, so stops that bounce inside a candle never trigger.\n\n## Ticks\n\nSame 900 random trades, re-run tick by tick: +$423 became +$3, so the profit was the bug.",
 };
 
 describe("chunkDoc", () => {
@@ -28,12 +28,19 @@ describe("chunkDoc", () => {
     expect(a.length).toBeGreaterThan(3);
     expect(a.every((c) => c.text.length <= 400)).toBe(true);
   });
+
+  it("never leaves a title-only scrap as its own chunk", () => {
+    const d = { ...doc, markdown: "NONA README\n\n# NONA\n\n**Your phone is the controller.** NONA turns an Android phone into a low-latency game controller for Windows." };
+    const a = chunkDoc(d);
+    expect(a.every((c) => c.text.length >= 80)).toBe(true);
+    expect(a[0].text).toContain("NONA README");
+  });
 });
 
 describe("bm25", () => {
   it("ranks the tick-by-tick chunk first for a tick question", () => {
     const chunks = chunkDoc(doc);
-    const hits = searchBm25(buildBm25(chunks), "tick data backtest");
+    const hits = searchBm25(buildBm25(chunks), "re-run tick by tick");
     expect(chunks.find((c) => c.id === hits[0].id)!.text).toContain("tick by tick");
   });
 
