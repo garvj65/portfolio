@@ -1,3 +1,4 @@
+import { statSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { built, builtPath } from "./helpers";
 
@@ -42,5 +43,23 @@ describe("case study page", () => {
     expect(html).toContain("88%");
     expect(html).toContain("n=30 development set, not held-out.");
     expect(html).toContain('href="https://github.com/garvj65/cite-rag"');
+  });
+});
+
+describe("notes, now, 404, résumé", () => {
+  it("notes index lists both posts and each links its LinkedIn post", () => {
+    const html = built("notes/index.html");
+    expect(html).toContain("My backtest made money on pure noise.");
+    expect(html).toContain("I tested 12,290 gold trading strategies this week. None of them survived.");
+    expect(built("notes/backtest-on-noise/index.html")).toContain("urn:li:activity:7529868824779689985");
+    expect(built("notes/12290-strategies/index.html")).toContain("urn:li:activity:7527775067737554944");
+  });
+
+  it("now, 404 and résumé exist", () => {
+    expect(built("now/index.html")).toContain("Now");
+    expect(builtPath("404.html")).not.toBeNull();
+    const pdf = builtPath("resume.pdf");
+    expect(pdf).not.toBeNull();
+    expect(statSync(pdf!).size).toBeLessThan(1024 * 1024);
   });
 });

@@ -1,0 +1,35 @@
+---
+import Base from "../layouts/Base.astro";
+import { fetchRecentActivity } from "../lib/now";
+const now = await fetchRecentActivity("garvj65", fetch, new Date());
+const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+---
+<Base title="Now · Garv Jhajharia" description="What Garv is building right now, from his public GitHub activity.">
+  <section class="wrap page">
+    <h1>Now</h1>
+    <p class="muted">What I've pushed to public repos in the last two weeks. Updated daily, last built {day(now.fetchedAt)}.</p>
+    {now.status === "unavailable" && <p class="empty">Couldn't reach GitHub at the last build. Everything's still on <a href="https://github.com/garvj65">github.com/garvj65</a>.</p>}
+    {now.status === "ok" && now.items.length === 0 && <p class="empty">Nothing public in the last two weeks. Probably heads-down on something private.</p>}
+    {now.items.length > 0 && (
+      <ul>
+        {now.items.map((i) => (
+          <li>
+            <a class="mono" href={i.url}>{i.repo}/</a>
+            <span>{i.lastMessage}</span>
+            <span class="muted">{i.commits} commit{i.commits === 1 ? "" : "s"} · {day(i.lastAt)}</span>
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+</Base>
+<style>
+  .page { padding-block: 56px 72px; max-width: 860px; }
+  h1 { font-size: clamp(40px, 6vw, 64px); }
+  .empty { margin-top: 32px; font-size: 17px; }
+  ul { list-style: none; padding: 0; margin: 32px 0 0; border-top: 1px solid var(--rule); }
+  li { display: grid; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr) auto; gap: 6px 20px; padding: 16px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+  li .mono { font-size: 14px; }
+  li .muted { font-size: 13px; }
+  @media (max-width: 640px) { li { grid-template-columns: minmax(0, 1fr); } }
+</style>

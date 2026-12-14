@@ -1,0 +1,24 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+export async function getStaticPaths() {
+  return (await getCollection("notes")).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const date = entry.data.date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+---
+<Base title={`${entry.data.title} · Garv Jhajharia`} description={entry.data.title}>
+  <article class="wrap note">
+    <p class="muted"><a href="/notes">Notes</a> · {date}</p>
+    <h1>{entry.data.title}</h1>
+    <div class="body"><Content /></div>
+    <p class="orig">First posted on <a href={entry.data.linkedin}>LinkedIn</a>, where the images and comments live.</p>
+  </article>
+</Base>
+<style>
+  .note { padding-block: 56px 72px; max-width: 760px; }
+  h1 { font-size: clamp(34px, 5vw, 52px); margin: 8px 0 28px; }
+  .body { font-size: 17px; }
+  .orig { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 15px; color: var(--muted); }
+</style>

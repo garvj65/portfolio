@@ -17,4 +17,9 @@ const work = defineCollection({
   }),
 });
 
-export const collections = { work };
+const notes = defineCollection({
+  loader: glob({ base: "./src/content/notes", pattern: "*.md" }),
+  schema: z.object({ title: z.string(), date: z.coerce.date(), linkedin: z.string().url() }),
+});
+
+export const collections = { work, notes };
