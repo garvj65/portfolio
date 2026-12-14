@@ -21,6 +21,12 @@ describe("fetchRecentActivity", () => {
     expect(r.items[0].url).toBe("https://github.com/garvj65/nona");
   });
 
+  it("still counts pushes when GitHub omits commit details", async () => {
+    const bare = { type: "PushEvent", created_at: "2026-12-13T10:00:00Z", repo: { name: "garvj65/nona" }, payload: {} };
+    const r = await fetchRecentActivity("garvj65", ok([bare, bare]), NOW);
+    expect(r.items).toEqual([{ repo: "nona", url: "https://github.com/garvj65/nona", commits: 0, pushes: 2, lastMessage: "", lastAt: "2026-12-13T10:00:00Z" }]);
+  });
+
   it("drops events older than 14 days", async () => {
     const r = await fetchRecentActivity("garvj65", ok([push("old", "2026-11-20T10:00:00Z", 1, "m")]), NOW);
     expect(r.items).toEqual([]);

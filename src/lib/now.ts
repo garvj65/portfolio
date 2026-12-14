@@ -1,4 +1,4 @@
-export type NowItem = { repo: string; url: string; commits: number; lastMessage: string; lastAt: string };
+export type NowItem = { repo: string; url: string; commits: number; pushes: number; lastMessage: string; lastAt: string };
 export type NowResult = { status: "ok" | "unavailable"; fetchedAt: string; items: NowItem[] };
 
 const WINDOW_DAYS = 14;
@@ -34,9 +34,10 @@ export async function fetchRecentActivity(user: string, fetchFn: typeof fetch, n
     const msg = e.payload?.commits?.at(-1)?.message?.split("\n")[0] ?? "";
     const cur = byRepo.get(repo);
     if (!cur) {
-      byRepo.set(repo, { repo, url: `https://github.com/${e.repo.name}`, commits, lastMessage: msg, lastAt: e.created_at });
+      byRepo.set(repo, { repo, url: `https://github.com/${e.repo.name}`, commits, pushes: 1, lastMessage: msg, lastAt: e.created_at });
     } else {
       cur.commits += commits;
+      cur.pushes += 1;
       if (e.created_at > cur.lastAt) Object.assign(cur, { lastMessage: msg, lastAt: e.created_at });
     }
   }

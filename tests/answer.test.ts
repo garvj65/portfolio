@@ -43,6 +43,11 @@ describe("answerQuestion", () => {
     expect(r.kind).toBe("fallback");
   });
 
+  it("refuses an over-long answer even when its quote verifies (injection guard)", async () => {
+    const llm: LLM = { draft: async (_q, chunks) => ({ answer: "la ".repeat(400), quotes: [{ chunkId: chunks[0].id, text: chunks[0].text.split(/\s+/).slice(0, 8).join(" ") }] }) };
+    expect((await answerQuestion("How does CiteRAG verify citations?", index, llm)).kind).toBe("refusal");
+  });
+
   it("refuses when the model returns malformed JSON", async () => {
     const llm: LLM = { draft: async () => { throw new SyntaxError("Unexpected token"); } };
     const r = await answerQuestion("How does CiteRAG verify citations?", index, llm);

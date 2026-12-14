@@ -16,6 +16,8 @@ const MIN_BM25 = 2;
 const MIN_COVERAGE = 0.5;
 const MIN_COSINE = 0.55;
 const TOP_K = 5;
+// The prompt asks for 2-4 sentences; a much longer answer means the model was steered off task.
+const MAX_ANSWER_CHARS = 700;
 
 const bm25Cache = new WeakMap<AgentIndex, Bm25Index>();
 const bm25For = (idx: AgentIndex) => bm25Cache.get(idx) ?? (bm25Cache.set(idx, buildBm25(idx.chunks)), bm25Cache.get(idx)!);
@@ -69,7 +71,7 @@ export async function answerQuestion(question: string, index: AgentIndex, llm: L
   }
 
   const map = new Map(chunks.map((c) => [c.id, c]));
-  if (!draft?.answer?.trim() || !verifyDraft(draft, map).ok) return refusal();
+  if (!draft?.answer?.trim() || draft.answer.length > MAX_ANSWER_CHARS || !verifyDraft(draft, map).ok) return refusal();
   const seen = new Set<string>();
   const sources = draft.quotes.map((q) => map.get(q.chunkId)!).filter((c) => !seen.has(c.url) && seen.add(c.url)).map(sourceOf);
   return { kind: "answer", text: draft.answer.trim(), sources };

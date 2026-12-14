@@ -16,7 +16,7 @@ const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "n
           <li>
             <a class="mono" href={i.url}>{i.repo}/</a>
             <span>{i.lastMessage}</span>
-            <span class="muted">{i.commits} commit{i.commits === 1 ? "" : "s"} · {day(i.lastAt)}</span>
+            <span class="muted">{i.commits ? `${i.commits} commit${i.commits === 1 ? "" : "s"}` : `${i.pushes} push${i.pushes === 1 ? "" : "es"}`} · {day(i.lastAt)}</span>
           </li>
         ))}
       </ul>
