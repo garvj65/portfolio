@@ -1,7 +1,7 @@
 import type { AgentResponse } from "./types";
 
 export const LIMITED = "That's the limit for now. Try again in an hour, or email garvjhajharia@gmail.com.";
-const PER_HOUR = 12;
+const PER_HOUR = 30;
 const HOUR = 3_600_000;
 const hits = new Map<string, number[]>();
 
