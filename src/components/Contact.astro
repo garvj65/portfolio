@@ -1,0 +1,38 @@
+---
+// A mailto link alone dead-ends on machines with no mail app (it opened Edge and did nothing), so offer three ways.
+interface Props { label: string; variant?: "link" | "button" }
+const { label, variant = "link" } = Astro.props;
+const email = "garvjhajharia@gmail.com";
+const subject = encodeURIComponent("Hello from your portfolio");
+const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${subject}`;
+---
+<details class="contact">
+  <summary class:list={[variant]}>{label}</summary>
+  <div class="panel">
+    <p class="addr mono">{email}</p>
+    <button type="button" class="copy" data-copy={email}>Copy email</button>
+    <a href={gmail} target="_blank" rel="noopener">Open in Gmail</a>
+    <a href={`mailto:${email}?subject=${subject}`}>Use my mail app</a>
+  </div>
+</details>
+<script>
+  for (const b of document.querySelectorAll<HTMLButtonElement>("button.copy[data-copy]")) {
+    b.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copy ?? ""); b.textContent = "Copied"; }
+      catch { b.textContent = "Select the address above"; }
+      setTimeout(() => (b.textContent = "Copy email"), 2000);
+    });
+  }
+</script>
+<style>
+  .contact { position: relative; display: inline-block; }
+  summary { list-style: none; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  summary.link { color: var(--accent); font-weight: 600; padding-block: 10px; }
+  summary.button { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; background: var(--c-accent); color: var(--c-bg); border-radius: 8px; font-family: var(--mono); font-weight: 700; }
+  .panel { position: absolute; right: 0; top: calc(100% + 8px); z-index: 10; width: min(300px, 86vw); display: flex; flex-direction: column; gap: 6px; padding: 14px; background: var(--bg); color: var(--ink); border: 1px solid var(--rule); border-radius: 12px; box-shadow: 0 10px 30px rgb(0 0 0 / .12); font-size: 15px; }
+  @media (max-width: 600px) { .panel { position: fixed; left: 16px; right: 16px; top: auto; bottom: 16px; width: auto; } }
+  .addr { margin: 0 0 4px; font-size: 13px; color: var(--muted); user-select: all; overflow-wrap: anywhere; }
+  .panel a, .copy { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--rule); color: var(--ink); text-decoration: none; background: none; font: inherit; cursor: pointer; text-align: left; }
+  .panel a:hover, .copy:hover { border-color: var(--accent); color: var(--accent); }
+</style>

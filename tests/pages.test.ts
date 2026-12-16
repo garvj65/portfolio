@@ -64,3 +64,12 @@ describe("notes, now, 404, résumé", () => {
     expect(statSync(pdf!).size).toBeLessThan(1024 * 1024);
   });
 });
+
+describe("contact panel", () => {
+  it("offers copy, Gmail and mail-app options wherever 'Book a call' or 'Get in touch' appears", () => {
+    const html = built("index.html");
+    expect(html).toContain('https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=garvjhajharia@gmail.com');
+    expect(html).toMatch(/data-copy="garvjhajharia@gmail.com"/);
+    expect((html.match(/class="contact"/g) ?? []).length).toBeGreaterThanOrEqual(2);
+  });
+});

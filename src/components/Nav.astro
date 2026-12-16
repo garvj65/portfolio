@@ -1,4 +1,5 @@
 ---
+import Contact from "./Contact.astro";
 const links = [
   { href: "/#work", label: "Work" },
   { href: "/notes", label: "Notes" },
@@ -10,7 +11,7 @@ const links = [
   <a class="name" href="/">Garv Jhajharia</a>
   <nav aria-label="Main">
     {links.map((l) => <a href={l.href}>{l.label}</a>)}
-    <a class="cta" href="mailto:garvjhajharia@gmail.com">Get in touch</a>
+    <Contact label="Get in touch" />
   </nav>
 </header>
 <style>

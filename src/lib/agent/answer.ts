@@ -74,5 +74,6 @@ export async function answerQuestion(question: string, index: AgentIndex, llm: L
   if (!draft?.answer?.trim() || draft.answer.length > MAX_ANSWER_CHARS || !verifyDraft(draft, map).ok) return refusal();
   const seen = new Set<string>();
   const sources = draft.quotes.map((q) => map.get(q.chunkId)!).filter((c) => !seen.has(c.url) && seen.add(c.url)).map(sourceOf);
-  return { kind: "answer", text: draft.answer.trim(), sources };
+  const evidence = draft.quotes.map((q) => ({ text: q.text.trim(), source: sourceOf(map.get(q.chunkId)!) }));
+  return { kind: "answer", text: draft.answer.trim(), sources, evidence };
 }

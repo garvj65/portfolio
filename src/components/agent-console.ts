@@ -44,6 +44,22 @@ export function renderResponse(log: HTMLElement, r: AgentResponse): void {
     });
     p.append(src);
   }
+  if (r.evidence?.length) {
+    const d = document.createElement("details");
+    d.className = "evidence";
+    const sum = document.createElement("summary");
+    sum.textContent = `show evidence (${r.evidence.length} quote${r.evidence.length === 1 ? "" : "s"})`;
+    d.append(sum);
+    for (const e of r.evidence) {
+      const q = document.createElement("blockquote");
+      q.textContent = `“${e.text}”`;
+      const cite = document.createElement("cite");
+      cite.textContent = ` ${e.source.title}`;
+      q.append(cite);
+      d.append(q);
+    }
+    p.append(d);
+  }
   log.scrollTop = log.scrollHeight;
 }
 

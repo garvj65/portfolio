@@ -25,6 +25,14 @@ describe("console rendering", () => {
     expect(el.querySelector("a")).toBeNull();
   });
 
+  it("puts verified quotes behind a 'show evidence' toggle", () => {
+    const el = log();
+    renderResponse(el, { kind: "answer", text: "x", sources: [{ title: "NONA", url: "/work/nona" }], evidence: [{ text: "Your phone is the controller.", source: { title: "NONA", url: "/work/nona" } }] });
+    const d = el.querySelector("details")!;
+    expect(d.querySelector("summary")!.textContent).toBe("show evidence (1 quote)");
+    expect(d.textContent).toContain("“Your phone is the controller.”");
+  });
+
   it("labels fallback passages as a direct quote", () => {
     const el = log();
     renderResponse(el, { kind: "fallback", text: "The model is busy...", sources: [{ title: "NONA README", url: "https://github.com/garvj65/nona" }] });

@@ -44,6 +44,10 @@ const suggestions = [
   .log :global(.label) { color: var(--c-accent); }
   .log :global(.src) { display: block; margin-top: 4px; font-size: 13px; color: var(--c-dim); }
   .log :global(.src a) { color: var(--c-accent); }
+  .log :global(.evidence) { margin-top: 6px; font-size: 13px; }
+  .log :global(.evidence summary) { cursor: pointer; color: var(--c-accent); }
+  .log :global(.evidence blockquote) { margin: 6px 0 0; padding-left: 10px; border-left: 2px solid var(--c-rule); color: var(--c-muted); }
+  .log :global(.evidence cite) { color: var(--c-dim); font-style: normal; }
   .log :global(.wait) { color: var(--c-dim); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>

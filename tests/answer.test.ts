@@ -20,6 +20,9 @@ describe("answerQuestion", () => {
     expect(r.kind).toBe("answer");
     expect(r.sources.length).toBeGreaterThan(0);
     expect(r.sources[0].url).toMatch(/^(\/|https:\/\/github\.com\/garvj65\/)/);
+    expect(r.evidence?.length).toBe(1);
+    expect(r.evidence![0].source.title).toBe(r.sources[0].title);
+    expect(r.evidence![0].text.split(" ").length).toBe(8);
   });
 
   it("refuses when one quote is altered", async () => {
