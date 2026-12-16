@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { forbiddenHits } from "./helpers";
 
 const WORK = "src/content/work";
-const ALLOWED = ["88%", "45/45", "5/5", "389", "0", "14.6 KiB", "10–40 ms", "50 Hz", "91", "0.784", "95.4%", "12,290", "+695R", "−5,890R", "+$423 → +$3", "8.8M"];
+const ALLOWED = ["88%", "45/45", "5/5", "389", "0", "14.6 KiB", "10–40 ms", "50 Hz", "91", "0.784", "95.4%", "12,290", "+695R", "−5,890R", "+$423 → +$3", "8.8M", "22/22", "8/8", "$0"];
 const SECTIONS = ["## The problem", "## What I built", "## What happened", "## What I'd do next"];
 
 function load() {
@@ -17,10 +17,10 @@ function walk(dir: string): string[] {
 }
 
 describe("work collection", () => {
-  it("has exactly the four case studies in order", () => {
+  it("has the four case studies plus the agent write-up, in order", () => {
     const entries = load().sort((a, b) => a.data.order - b.data.order);
-    expect(entries.map((e) => e.data.slug)).toEqual(["citerag", "tinytrace", "nona", "quant"]);
-    expect(entries.map((e) => e.data.order)).toEqual([1, 2, 3, 4]);
+    expect(entries.map((e) => e.data.slug)).toEqual(["citerag", "tinytrace", "nona", "quant", "agent"]);
+    expect(entries.map((e) => e.data.order)).toEqual([1, 2, 3, 4, 5]);
   });
 
   it("keeps CiteRAG's dev-set caveat", () => {

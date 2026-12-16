@@ -6,7 +6,7 @@ import WorkCard from "../components/WorkCard.astro";
 import ProjectStack from "../components/ProjectStack.astro";
 import AlsoBuilt from "../components/AlsoBuilt.astro";
 import BusinessBand from "../components/BusinessBand.astro";
-const work = (await getCollection("work")).sort((a, b) => a.data.order - b.data.order);
+const work = (await getCollection("work")).filter((w) => w.data.order <= 4).sort((a, b) => a.data.order - b.data.order);
 ---
 <Base title="Garv Jhajharia · Applied AI engineer" description="I build AI systems, and I've sat on the side that sells them. Case studies on retrieval, tracing, real-time systems and quant research.">
   <Hero />

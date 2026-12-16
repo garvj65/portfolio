@@ -24,6 +24,16 @@ describe("home page", () => {
     expect(built("index.html")).toContain('id="agent-form"');
   });
 
+  it("keeps the grid at four cards and links the agent write-up from the console", () => {
+    const html = built("index.html");
+    expect(html.match(/class="card"/g)?.length).toBe(4);
+    expect(html).toContain('href="/work/agent"');
+    const page = builtPath("work/agent/index.html");
+    expect(page).not.toBeNull();
+    const agent = built("work/agent/index.html");
+    for (const t of ["22/22", "8/8", "word for word"]) expect(agent).toContain(t);
+  });
+
   it("business band names the three anonymous agents and an email link", () => {
     const html = built("index.html");
     for (const t of ["WhatsApp assistant", "lead-finding agent", "content engine for a clipping studio"]) expect(html).toContain(t);

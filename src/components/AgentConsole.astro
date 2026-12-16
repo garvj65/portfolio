@@ -7,7 +7,7 @@ const suggestions = [
 ];
 ---
 <section class="console" id="agent" aria-label="Ask about Garv's work">
-  <div class="bar"><span>garv-agent</span><span>answers only from sources</span></div>
+  <div class="bar"><span>garv-agent</span><a class="how" href="/work/agent">how this works →</a></div>
   <div id="agent-log" class="log" aria-live="polite">
     <p class="hint">Ask me about Garv's projects. I answer from his case studies, notes and repos, and I'll say so when I can't back something up.</p>
   </div>
@@ -25,6 +25,8 @@ const suggestions = [
   mountConsole();
 </script>
 <style>
+  .bar .how { color: inherit; opacity: .8; text-decoration: underline; text-underline-offset: 3px; }
+  .bar .how:hover { opacity: 1; }
   .console { background: var(--c-bg); color: var(--c-ink); border-radius: 14px; font: 14px/1.6 var(--mono); display: flex; flex-direction: column; }
   .bar { display: flex; justify-content: space-between; gap: 12px; padding: 12px 18px; border-bottom: 1px solid var(--c-rule); color: var(--c-dim); font-size: 13px; }
   .log { padding: 18px; display: flex; flex-direction: column; gap: 12px; max-height: 320px; overflow-y: auto; }
