@@ -79,7 +79,12 @@ export async function answerQuestion(question: string, index: AgentIndex, llm: L
   }
 
   const map = new Map(chunks.map((c) => [c.id, c]));
-  if (!draft?.answer?.trim() || draft.answer.length > MAX_ANSWER_CHARS || !verifyDraft(draft, map).ok) return refusal();
+  const check = draft?.answer?.trim() ? verifyDraft(draft, map) : { ok: false, failed: [] };
+  if (!draft?.answer?.trim() || draft.answer.length > MAX_ANSWER_CHARS || !check.ok) {
+    // Public site text only; logged so refusals can be diagnosed in Vercel runtime logs.
+    console.warn(JSON.stringify({ refused: "draft", len: draft?.answer?.length ?? 0, failed: check.failed, quotes: draft?.quotes?.length ?? 0 }));
+    return refusal();
+  }
   const seen = new Set<string>();
   const sources = draft.quotes.map((q) => map.get(q.chunkId)!).filter((c) => !seen.has(c.url) && seen.add(c.url)).map(sourceOf);
   const evidence = draft.quotes.map((q) => ({ text: q.text.trim(), source: sourceOf(map.get(q.chunkId)!) }));
