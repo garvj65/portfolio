@@ -27,7 +27,7 @@ Instead of events, the phone sends the full controller state up to 50 times a se
 
 ## What happened
 
-Wi-Fi racing with touch and tilt works on a real phone (vivo Y33T) and a Windows laptop, with a measured round trip of 10 to 40 ms between the phone and the companion. Stop and release were tested on the same setup.
+Wi-Fi racing with touch and tilt works on a real phone (vivo Y33T) and a Windows laptop, with a measured round-trip latency of 10 to 40 ms between the phone and the companion. Stop and release were tested on the same setup.
 
 The project runs 91 unit tests across Python, Node and the JVM, plus 18 browser smoke tests and an Android UI test in CI. The Bluetooth app and the virtual Xbox output pass CI, but haven't been tested on a real device or game yet.
 

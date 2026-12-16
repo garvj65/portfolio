@@ -57,13 +57,21 @@ function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
   return Promise.race([p, new Promise<T>((_, rej) => setTimeout(() => rej(Object.assign(new Error("timeout"), { status: 408 })), ms))]);
 }
 
-export async function answerQuestion(question: string, index: AgentIndex, llm: LLM, opts: { timeoutMs?: number } = {}): Promise<AgentResponse> {
+export async function answerQuestion(question: string, index: AgentIndex, llm: LLM, opts: { timeoutMs?: number; retryDelayMs?: number } = {}): Promise<AgentResponse> {
   const { chunks, confident } = await retrieve(question, index, llm);
   if (!confident || chunks.length === 0) return refusal();
 
   let draft: AgentDraft;
   try {
-    draft = await withTimeout(llm.draft(question, chunks), opts.timeoutMs ?? 8000);
+    const call = () => withTimeout(llm.draft(question, chunks), opts.timeoutMs ?? 8000);
+    try {
+      draft = await call();
+    } catch (e) {
+      // Free-tier per-minute limits clear quickly: one short wait, then one more try.
+      if ((e as { status?: number })?.status !== 429) throw e;
+      await new Promise((r) => setTimeout(r, opts.retryDelayMs ?? 2500));
+      draft = await call();
+    }
   } catch (e) {
     if (e instanceof SyntaxError) return refusal();
     const top = chunks[0];

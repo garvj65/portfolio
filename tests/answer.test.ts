@@ -73,3 +73,21 @@ describe("answerQuestion", () => {
     }
   });
 });
+
+describe("rate limits", () => {
+  it("retries once after a 429 before falling back to a passage", async () => {
+    let calls = 0;
+    const llm: LLM = {
+      draft: async (_q, chunks) => {
+        calls++;
+        if (calls === 1) throw Object.assign(new Error("rate limited"), { status: 429 });
+        const c = chunks.find((x) => x.docId === "work/nona")!;
+        const words = c.text.replace(/[#*`|]/g, " ").split(/\s+/).filter(Boolean).slice(0, 8).join(" ");
+        return { answer: "NONA turns a phone into a controller.", quotes: [{ chunkId: c.id, text: words }] };
+      },
+    };
+    const r = await answerQuestion("What does NONA do?", index, llm, { retryDelayMs: 1 });
+    expect(calls).toBe(2);
+    expect(r.kind).toBe("answer");
+  });
+});
